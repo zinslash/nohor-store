@@ -124,27 +124,24 @@ export function Checkout({ items, total: subtotal, onClose, onPlaced }) {
       id: it.id, name: it.name, price: it.price, qty: it.qty, subtotal: it.price * it.qty,
     }));
 
-    const { data, error } = await supabase
-      .from("orders")
-      .insert({
-        customer_name: f.name.trim(),
-        customer_email: f.email.trim(),
-        phone: f.phone.trim(),
-        address: f.address.trim(),
-        note: f.note.trim() || null,
-        items: payload,
-        delivery_zone: zone,
-        delivery_fee: deliveryFee,
-        total,
-      })
-      .select("order_number")
-      .single();
+    const { data, error } = await supabase.rpc("place_order", {
+      p_customer_name: f.name.trim(),
+      p_customer_email: f.email.trim(),
+      p_phone: f.phone.trim(),
+      p_address: f.address.trim(),
+      p_note: f.note.trim() || null,
+      p_items: payload,
+      p_delivery_zone: zone,
+      p_delivery_fee: deliveryFee,
+      p_total: total,
+    });
 
     if (error) {
       setErr("Couldn't save your order. Please check your details and try again.");
       setBusy(false);
       return;
     }
+    const orderNumber = data;
 
     // Fire the confirmation + owner-notification emails. Don't block the success
     // screen on this — the order is already safely saved either way.
@@ -152,7 +149,7 @@ export function Checkout({ items, total: subtotal, onClose, onPlaced }) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        orderNumber: data.order_number,
+        orderNumber,
         name: f.name.trim(),
         email: f.email.trim(),
         phone: f.phone.trim(),
@@ -166,7 +163,7 @@ export function Checkout({ items, total: subtotal, onClose, onPlaced }) {
     }).catch(() => {});
 
     setBusy(false);
-    setDone(data.order_number);
+    setDone(orderNumber);
   }
 
   if (done) {
