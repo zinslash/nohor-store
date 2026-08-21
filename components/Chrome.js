@@ -45,7 +45,7 @@ export function Header({ query, setQuery, cartCount, bump, onCartClick }) {
     <header className={"hdr" + (stuck ? " stuck" : "")}>
       <div className="hdr-in">
         <a className="brand" href="/">
-          <span className="brand-mark">{STORE_NAME_BN}</span>
+          <img src="/logo.jpg" alt={STORE_NAME} className="brand-logo" />
           <span>
             <span className="brand-name">{STORE_NAME}</span>
             <span className="brand-tag">{TAGLINE}</span>
@@ -79,7 +79,10 @@ export function Footer() {
       <Anchol opacity={0.6} animate={false} />
       <div className="ft-in">
         <div>
-          <div className="disp">{STORE_NAME} · {STORE_NAME_BN}</div>
+          <div className="disp" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <img src="/logo.jpg" alt={STORE_NAME} className="brand-logo" style={{ width: 34, height: 34 }} />
+            {STORE_NAME}
+          </div>
           <p>
             {TAGLINE}. Every listing is a single piece — once it&apos;s gone, it&apos;s gone.
             Advance is non-refundable; cancellations and returns aren&apos;t accepted.
