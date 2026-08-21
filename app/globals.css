@@ -25,6 +25,9 @@ a{color:inherit}
 .brand-mark{font-family:'Hind Siliguri',serif;font-size:27px;color:var(--plum);line-height:1;
   transition:transform .5s var(--ease-out)}
 .brand:hover .brand-mark{transform:rotate(-7deg) scale(1.07)}
+.brand-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0;
+  transition:transform .5s var(--ease-out)}
+.brand:hover .brand-logo{transform:rotate(-6deg) scale(1.06)}
 .brand-name{font-family:'Fraunces',serif;font-size:19px;line-height:1.05;display:block}
 .brand-tag{font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-top:3px;display:block}
 .search{display:flex;align-items:center;gap:9px;background:transparent;border:1px solid var(--line);
