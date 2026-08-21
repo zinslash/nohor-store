@@ -25,10 +25,13 @@ create table if not exists orders (
   id            uuid primary key default gen_random_uuid(),
   order_number  serial,
   customer_name text not null,
+  customer_email text,
   phone         text not null,
   address       text not null,
   note          text,
   items         jsonb not null,
+  delivery_zone text,
+  delivery_fee  integer,
   total         integer not null,
   status        text not null default 'new',
   created_at    timestamptz not null default now()

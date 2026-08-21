@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import {
-  Lock, Check, X, UploadCloud, Loader2, Package, ClipboardList, LogOut, Phone, MapPin,
+  Lock, Check, X, UploadCloud, Loader2, Package, ClipboardList, LogOut, Phone, MapPin, Mail,
 } from "lucide-react";
 import { supabase, uploadPhoto } from "../../lib/supabase";
 
@@ -293,6 +293,11 @@ function Dashboard({ email }) {
                   <a href={`tel:${o.phone}`} style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
                     <Phone size={13} />{o.phone}
                   </a>
+                  {o.customer_email && (
+                    <a href={`mailto:${o.customer_email}`} style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
+                      <Mail size={13} />{o.customer_email}
+                    </a>
+                  )}
                   <span style={{ display: "inline-flex", gap: 6, alignItems: "flex-start" }}>
                     <MapPin size={13} style={{ marginTop: 3, flexShrink: 0 }} />{o.address}
                   </span>
@@ -303,8 +308,14 @@ function Dashboard({ email }) {
                   {o.items.map((it, k) => (
                     <div key={k}><span>{it.name} × {it.qty}</span><span>{taka(it.subtotal)}</span></div>
                   ))}
+                  {o.delivery_fee != null && (
+                    <div style={{ color: "var(--muted)" }}>
+                      <span>Delivery ({o.delivery_zone === "inside" ? "inside Dhaka" : "outside Dhaka"})</span>
+                      <span>{taka(o.delivery_fee)}</span>
+                    </div>
+                  )}
                   <div style={{ fontWeight: 700, borderTop: "1px solid var(--line)", marginTop: 6, paddingTop: 8 }}>
-                    <span>Total</span><span>{taka(o.total)}</span>
+                    <span>Total (COD)</span><span>{taka(o.total)}</span>
                   </div>
                 </div>
               </div>
